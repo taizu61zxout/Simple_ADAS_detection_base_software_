@@ -1,0 +1,31 @@
+# Core inference
+ultralytics>=8.3.0
+lap>=0.5.12
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.40.0
+huggingface_hub>=0.23.0
+
+# External model backends
+onnxruntime>=1.17.0
+tflite-runtime>=2.14.0; sys_platform != "darwin"
+tensorflow>=2.14.0; sys_platform == "darwin"
+
+# Image / numeric processing
+opencv-python>=4.9.0
+numpy>=1.26.0
+Pillow>=10.2.0
+scikit-image>=0.22.0
+
+# UI
+PySide6>=6.6.0
+
+# Utilities
+PyYAML>=6.0
+loguru>=0.7.0
+pandas>=2.2.0
+
+# Development / test
+pytest>=8.0.0
+ruff>=0.4.0
+mypy>=1.10.0

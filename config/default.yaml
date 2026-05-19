@@ -1,0 +1,72 @@
+input:
+  source_type: file
+  path: data/videos/test.mp4
+  camera_index: 0
+
+detector:
+  weights: models/yolo11n.pt
+  device: auto
+  conf: 0.35
+  iou: 0.5
+  imgsz: 640
+  max_det: 100
+  classes: [0, 1, 2, 3, 5, 7]
+  enabled: true
+  fallback_enabled: true
+  every_n_frames: 1
+
+tracker:
+  type: bytetrack
+  track_buffer: 30
+  enabled: true
+
+segmenter:
+  model: models/segformer-b0-cityscapes
+  every_n_frames: 3
+  input_size: 512
+  enabled: true
+
+depth:
+  enabled: true
+  model: models/depth-anything-v2-small-hf
+  every_n_frames: 2
+  ipm_fallback: true
+  cam_height_m: 1.2
+
+lane:
+  method: classical
+  center_x_ratio: 0.5
+  zone_top_y_ratio: 0.45
+  zone_bottom_width_ratio: 0.40
+  zone_top_width_ratio: 0.10
+  zone_top_offset_ratio: 0.0
+  dashed_support: true
+  hough_threshold: 24
+  min_line_length: 18
+  max_line_gap: 180
+  ldw_threshold_px: 30
+  ldw_release_px: 50
+  every_n_frames: 1
+
+risk:
+  ttc_critical_s: 1.5
+  ttc_warn_s: 3.0
+  follow_distance_factor: 0.7
+
+ui:
+  width: 1280
+  height: 800
+  max_process_width: 1280
+  analysis_fps: 0
+  analysis_start_frame: 0
+  adaptive_skip: true
+  max_schedule_lag_frames: 1.5
+  raw_preview_before_analysis: true
+  display_every_n_frames: 1
+  show_debug_mask: false
+  enable_enhancement: false
+  enable_detection: true
+  enable_lanes: true
+  enable_signs: false
+  signs_every_n_frames: 1
+  enable_risk: true
